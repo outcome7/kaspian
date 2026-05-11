@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OUTCOME — КП для Гостиницы на берегу Каспийского Моря</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #F65624;
+    --orange-dim: rgba(246,86,36,0.15);
+    --orange-glow: rgba(246,86,36,0.08);
+    --bg: #0b0b0b;
+    --bg2: #111111;
+    --bg3: #161616;
+    --text: #ffffff;
+    --text-dim: rgba(255,255,255,0.55);
+    --text-faint: rgba(255,255,255,0.25);
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(246,86,36,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(11,11,11,0.85);
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav .nav-right {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+
+  nav a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 13px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--text); }
+
+  .btn-nav {
+    background: var(--orange);
+    color: #fff !important;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    transition: opacity 0.2s !important;
+  }
+
+  .btn-nav:hover { opacity: 0.85; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 80px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(246,86,36,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(246,86,36,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 32px;
+    font-family: 'Manrope', sans-serif;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 28px; height: 2px;
+    background: var(--orange);
+    display: block;
+  }
+
+  .hero h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(36px, 5vw, 72px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 900px;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 .accent { color: var(--orange); }
+
+  .hero-subtitle {
+    font-size: clamp(15px, 2vw, 20px);
+    color: var(--text-dim);
+    max-width: 600px;
+    margin-top: 24px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  .hero-client {
+    font-size: 13px;
+    color: var(--text-faint);
+    margin-bottom: 6px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .hero-project {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 500;
+    color: var(--text-dim);
+    margin-bottom: 48px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: #fff;
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    font-family: 'Manrope', sans-serif;
+    transition: transform 0.2s, opacity 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    font-family: 'Manrope', sans-serif;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--border-hover);
+    background: var(--orange-dim);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 60px;
+    margin-top: 80px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .stat-item {}
+
+  .stat-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-dim);
+    max-width: 160px;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  /* ─── SECTION BASE ─── */
+  section {
+    padding: 100px 80px;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Manrope', sans-serif;
+  }
+
+  .section-tag::before {
+    content: '';
+    width: 20px; height: 2px;
+    background: var(--orange);
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(28px, 3.5vw, 52px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  .section-title em {
+    font-style: normal;
+    color: var(--orange);
+  }
+
+  .section-desc {
+    font-size: 17px;
+    color: var(--text-dim);
+    max-width: 620px;
+    line-height: 1.75;
+    font-weight: 400;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 80px;
+  }
+
+  /* ─── INTRO ─── */
+  .intro {
+    background: var(--bg2);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .intro-quote {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(18px, 2.2vw, 28px);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    padding-top: 8px;
+  }
+
+  .intro-quote span { color: var(--orange); }
+
+  .intro-body p {
+    font-size: 16px;
+    color: var(--text-dim);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .intro-body p:last-child { margin-bottom: 0; }
+
+  /* ─── ABOUT ─── */
+  .about { background: var(--bg); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 16px;
+    color: var(--text-dim);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .about-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .metric-card {
+    background: var(--bg3);
+    padding: 36px 32px;
+  }
+
+  .metric-card:first-child { border-radius: 14px 0 0 0; }
+  .metric-card:nth-child(2) { border-radius: 0 14px 0 0; }
+  .metric-card:nth-child(3) { border-radius: 0 0 0 14px; }
+  .metric-card:last-child { border-radius: 0 0 14px 0; }
+
+  .metric-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .metric-label {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  /* ─── PROBLEMS ─── */
+  .problems { background: var(--bg2); }
+
+  .problems-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 60px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .problem-card {
+    background: var(--bg3);
+    padding: 48px 44px;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .problem-card:hover { background: #1a1a1a; }
+
+  .problem-card:first-child { border-radius: 18px 0 0 0; }
+  .problem-card:nth-child(2) { border-radius: 0 18px 0 0; }
+  .problem-card:nth-child(3) { border-radius: 0 0 0 18px; }
+  .problem-card:last-child { border-radius: 0 0 18px 0; }
+
+  .problem-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: 0.12em;
+    margin-bottom: 20px;
+    opacity: 0.7;
+  }
+
+  .problem-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+
+  .problem-desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+
+  .solution-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 10px;
+  }
+
+  .solution-text {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    padding: 16px 18px;
+    background: var(--orange-dim);
+    border-left: 3px solid var(--orange);
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* ─── SERVICES ─── */
+  .services { background: var(--bg); }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 60px;
+    align-items: end;
+  }
+
+  .services-note {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.75;
+  }
+
+  .services-list {
+    display: grid;
+    gap: 2px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .service-item {
+    background: var(--bg3);
+    padding: 36px 44px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .service-item:first-child { border-radius: 18px 18px 0 0; }
+  .service-item:last-child { border-radius: 0 0 18px 18px; }
+
+  .service-item:hover { background: #1a1a1a; }
+
+  .service-content {}
+
+  .service-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  .service-price {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--orange);
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .service-price-sub {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-faint);
+    margin-top: 4px;
+    text-align: right;
+  }
+
+  .service-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orange);
+    background: var(--orange-dim);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+
+  /* Budget summary */
+  .budget-summary {
+    margin-top: 40px;
+    padding: 40px 44px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+
+  .budget-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+    letter-spacing: 0.04em;
+  }
+
+  .budget-rows { display: flex; flex-direction: column; gap: 12px; }
+
+  .budget-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    color: var(--text-dim);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .budget-row:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+  .budget-row strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .budget-row .price { color: var(--orange); font-weight: 600; font-family: 'Unbounded', sans-serif; font-size: 14px; }
+
+  .budget-total {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .budget-total .label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .budget-total .amount {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--orange);
+  }
+
+  /* ─── STRATEGY ─── */
+  .strategy { background: var(--bg2); }
+
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    margin-top: 60px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .step-card {
+    background: var(--bg3);
+    padding: 40px 36px;
+  }
+
+  .step-card:first-child { border-radius: 18px 0 0 18px; }
+  .step-card:last-child { border-radius: 0 18px 18px 0; }
+
+  .step-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--orange);
+    opacity: 0.15;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .step-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .strategy-quote {
+    margin-top: 40px;
+    padding: 36px 44px;
+    background: linear-gradient(135deg, var(--orange-dim), transparent);
+    border: 1px solid rgba(246,86,36,0.2);
+    border-radius: 16px;
+    font-size: 16px;
+    color: var(--text-dim);
+    line-height: 1.8;
+    font-style: italic;
+  }
+
+  /* ─── CASES ─── */
+  .cases { background: var(--bg); }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    margin-top: 60px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .case-card {
+    background: var(--bg3);
+    padding: 44px 40px;
+    transition: background 0.3s;
+  }
+
+  .case-card:hover { background: #1c1c1c; }
+
+  .case-card:first-child { border-radius: 18px 0 0 18px; }
+  .case-card:last-child { border-radius: 0 18px 18px 0; }
+
+  .case-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange);
+    background: var(--orange-dim);
+    padding: 5px 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+
+  .case-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .case-desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+
+  .case-results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .case-result {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+  }
+
+  .case-result::before {
+    content: '↑';
+    color: var(--orange);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ─── WHY ─── */
+  .why { background: var(--bg2); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    margin-top: 60px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .why-card {
+    background: var(--bg3);
+    padding: 44px 40px;
+    transition: background 0.3s;
+  }
+
+  .why-card:hover { background: #1a1a1a; }
+
+  .why-card:first-child { border-radius: 18px 0 0 0; }
+  .why-card:nth-child(3) { border-radius: 0 18px 0 0; }
+  .why-card:nth-child(4) { border-radius: 0 0 0 18px; }
+  .why-card:last-child { border-radius: 0 0 18px 0; }
+
+  .why-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: var(--orange-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+  }
+
+  .why-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+
+  .why-desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    background: var(--bg);
+    padding: 120px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(246,86,36,0.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section .section-tag { justify-content: center; }
+
+  .cta-section .section-title { max-width: 700px; margin: 0 auto 24px; }
+
+  .cta-section .section-desc { margin: 0 auto 48px; text-align: center; }
+
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-wa {
+    background: #25D366;
+    color: #fff;
+    text-decoration: none;
+    padding: 18px 36px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 16px;
+    font-family: 'Manrope', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  .btn-wa:hover { transform: translateY(-2px); opacity: 0.9; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bg2);
+    padding: 60px 80px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-contacts {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .footer-contacts a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s;
+  }
+
+  .footer-contacts a:hover { color: var(--orange); }
+
+  .footer-copy {
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero > * {
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero .hero-tag   { animation-delay: 0.1s; }
+  .hero h1          { animation-delay: 0.2s; }
+  .hero .hero-client{ animation-delay: 0.3s; }
+  .hero .hero-project{ animation-delay: 0.35s; }
+  .hero .hero-subtitle{ animation-delay: 0.4s; }
+  .hero .hero-ctas  { animation-delay: 0.5s; }
+  .hero .hero-stats { animation-delay: 0.6s; }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    nav { padding: 16px 32px; }
+    section { padding: 80px 40px; }
+    .hero { padding: 120px 40px 80px; }
+    .divider { margin: 0 40px; }
+    footer { padding: 48px 40px; }
+    .cta-section { padding: 100px 40px; }
+    .about-grid, .intro, .services-header {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .problems-grid { grid-template-columns: 1fr; }
+    .cases-grid, .why-grid { grid-template-columns: 1fr; }
+    .strategy-grid { grid-template-columns: 1fr; }
+    .case-card, .why-card { border-radius: 0 !important; }
+    .problem-card { border-radius: 0 !important; }
+    .step-card { border-radius: 0 !important; }
+    .hero-stats { gap: 36px; }
+    nav .nav-right { gap: 16px; }
+    nav a { font-size: 12px; }
+    .service-item { grid-template-columns: 1fr; gap: 16px; }
+    .service-price { text-align: left; }
+    .service-price-sub { text-align: left; }
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 14px 20px; }
+    section { padding: 60px 20px; }
+    .hero { padding: 110px 20px 60px; }
+    .divider { margin: 0 20px; }
+    footer { padding: 40px 20px; flex-direction: column; align-items: flex-start; }
+    .cta-section { padding: 80px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <svg width="120" height="17" viewBox="0 0 144 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M26.2702 12.2853C26.2702 10.6479 25.3813 9.61872 23.0422 9.61872H14.2003C14.2003 6.77663 16.5043 4.47266 19.3464 4.47266H22.7147C27.9543 4.47266 30.9484 7.23282 30.9484 12.2853C30.9484 17.3378 27.9543 20.098 22.7147 20.098H14.2003C14.2003 17.2559 16.5043 14.9519 19.3464 14.9519H23.0422C25.3813 14.9519 26.2702 13.9227 26.2702 12.2853Z" fill="url(#nl1)"/>
+    <path d="M4.67824 12.2853C4.67824 10.6479 5.56711 9.61872 7.90622 9.61872H11.602C14.4441 9.61872 16.7481 7.31475 16.7481 4.47266H8.2337C2.99408 4.47266 0 7.23282 0 12.2853C0 17.3378 2.99408 20.098 8.2337 20.098H11.602C14.4441 20.098 16.7481 17.794 16.7481 14.9519H7.90622C5.56711 14.9519 4.67824 13.9227 4.67824 12.2853Z" fill="#F65624"/>
+    <path d="M44.9478 5.32812C47.0169 5.32823 48.8296 6.02215 50.1255 7.2373C51.4218 8.453 52.1977 10.1873 52.1978 12.2588C52.1978 16.3506 49.0888 19.1531 44.9478 19.1533C40.8058 19.1533 37.6782 16.1999 37.6782 12.2588C37.6784 8.26166 40.787 5.32812 44.9478 5.32812ZM88.2476 5.32812C91.6502 5.32812 94.3615 7.21949 95.1958 10.1963L95.2163 10.2686H92.3257L92.3101 10.2373C91.6075 8.81369 90.1453 7.95898 88.2476 7.95898C86.9176 7.95905 85.7867 8.39562 84.9888 9.14941C84.1911 9.90318 83.7222 10.9775 83.7222 12.2588C83.7222 14.7595 85.6087 16.5213 88.2476 16.5215C90.1257 16.5215 91.5884 15.649 92.3101 14.2432L92.3267 14.2119H95.2153L95.1958 14.2842C94.3802 17.2614 91.6499 19.1533 88.2476 19.1533C84.1058 19.1532 80.978 16.1998 80.978 12.2588C80.9782 8.26175 84.0869 5.32827 88.2476 5.32812ZM103.458 5.32812C105.527 5.32812 107.34 6.02201 108.636 7.2373C109.932 8.453 110.708 10.1873 110.708 12.2588C110.708 16.3508 107.599 19.1533 103.458 19.1533C99.3158 19.1532 96.188 16.1998 96.188 12.2588C96.1881 8.26177 99.2969 5.32829 103.458 5.32812ZM56.8374 5.60938V12.6533C56.8374 14.8624 58.301 16.4658 60.2739 16.4658C61.2819 16.4658 62.1394 16.0774 62.7456 15.4092C63.3522 14.7403 63.7104 13.787 63.7104 12.6533V5.60938H66.4536V12.6533C66.4536 16.3064 63.9524 19.0966 60.2739 19.0967C56.671 19.0967 54.0933 16.307 54.0933 12.6533V5.60938H56.8374ZM80.0962 5.60938V8.14648H75.4751V18.8711H72.7319V8.14648H68.0737V5.60938H80.0962ZM116.042 5.60938L116.057 5.64453L120.249 15.5303L124.422 5.64453L124.438 5.60938H127.875V18.8711H125.132V10.6572L121.617 18.8369L121.602 18.8711H118.878L118.864 18.8369L115.348 10.6211V18.8711H112.604V5.60938H116.042ZM141.334 5.60938V8.14648H133.108V10.9619H141.034V13.499H133.108V16.3154H141.334V18.8711H130.364V5.60938H141.334ZM44.9478 7.95898C43.6176 7.95898 42.486 8.3955 41.688 9.14941C40.8903 9.90318 40.4215 10.9775 40.4214 12.2588C40.4214 14.7596 42.3088 16.5215 44.9478 16.5215C46.2966 16.5214 47.4229 16.0796 48.2114 15.3281C48.9996 14.5767 49.4546 13.5121 49.4546 12.2588C49.4545 10.977 48.9996 9.90293 48.2114 9.14941C47.4231 8.39573 46.2968 7.95909 44.9478 7.95898ZM103.458 7.95898C102.128 7.95906 100.997 8.39562 100.199 9.14941C99.401 9.90318 98.9322 10.9775 98.9321 12.2588C98.9321 14.7594 100.819 16.5213 103.458 16.5215C104.807 16.5215 105.934 16.0797 106.722 15.3281C107.51 14.5767 107.965 13.512 107.965 12.2588C107.965 10.977 107.51 9.90293 106.722 9.14941C105.934 8.39564 104.807 7.95898 103.458 7.95898Z" fill="white" stroke="white" stroke-width="0.11"/>
+    <defs>
+      <linearGradient id="nl1" x1="30.9484" y1="12.2853" x2="14.9814" y2="12.2853" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#F65624"/>
+        <stop offset="1" stop-color="#F65624" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <div class="nav-right">
+    <a href="#about">О нас</a>
+    <a href="#services">Услуги</a>
+    <a href="#cases">Кейсы</a>
+    <a href="#cta" class="btn-nav">Обсудить проект</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-tag">Коммерческое предложение</div>
+  <h1>Маркетинг, который<br><span class="accent">строит продажи</span></h1>
+  <div class="hero-client">Специально подготовлено для</div>
+  <div class="hero-project">Гостиницы на берегу Каспийского Моря</div>
+  <p class="hero-subtitle">Комплексные маркетинговые решения для девелоперов: от нейминга и брендбука до рекламных кампаний и SMM.</p>
+  <div class="hero-ctas">
+    <a href="https://wa.me/79332092010" class="btn-primary">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Написать в WhatsApp
+    </a>
+    <a href="#services" class="btn-secondary">Смотреть предложение</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">40+</div>
+      <div class="stat-label">Реализованных проектов</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2021</div>
+      <div class="stat-label">Год основания агентства</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2.5М₽</div>
+      <div class="stat-label">Продаж за 1 месяц (Alliance)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3.9М</div>
+      <div class="stat-label">Просмотров одного поста</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── INTRO ─── -->
+<section class="intro reveal" id="intro">
+  <div>
+    <div class="section-tag">Введение</div>
+    <div class="intro-quote">
+      В условиях динамичного рынка важно не просто <span>строить</span>, но и эффективно <span>продавать</span>
+    </div>
+  </div>
+  <div class="intro-body">
+    <p>Гостиница на Каспии — проект с сильной локацией и высоким потенциалом. Но без правильного маркетинга даже лучший объект теряется на рынке.</p>
+    <p>OUTCOME готов стать вашим партнёром — от упаковки бренда до стабильного потока броней.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── ABOUT ─── -->
+<section class="about reveal" id="about">
+  <div class="section-tag">О нас</div>
+  <div class="section-title">Агентство, которое даёт <em>измеримый результат</em></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>OUTCOME — агентство полного цикла с 2021 года. Все специалисты в штате: стратег, дизайнер, разработчик, таргетолог, оператор.</p>
+      <p>Мы строим комплексные стратегии, которые дают измеримый результат: лиды, продажи, узнаваемость. В портфеле — девелоперы, застройщики, международные проекты.</p>
+    </div>
+    <div class="about-metrics">
+      <div class="metric-card">
+        <div class="metric-num">40+</div>
+        <div class="metric-label">Реализованных проектов</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">12</div>
+        <div class="metric-label">Специалистов в штате</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">4+</div>
+        <div class="metric-label">Лет на рынке</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">100%</div>
+        <div class="metric-label">Комплексный подход без подрядчиков</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── PROBLEMS ─── -->
+<section class="problems reveal" id="problems">
+  <div class="section-tag">Проблемы и решения</div>
+  <div class="section-title">Знаем ваши <em>вызовы</em> — предлагаем решения</div>
+  <div class="section-desc">Рынок гостеприимства конкурентен. Мы разобрали ключевые барьеры, с которыми сталкивается новый объект, и подготовили конкретные ответы.</div>
+
+  <div class="problems-grid">
+    <div class="problem-card">
+      <div class="problem-num">01</div>
+      <div class="problem-title">Гостиница теряется среди конкурентов</div>
+      <div class="problem-desc">Потенциальные гости не понимают уникальности объекта и его преимуществ перед другими вариантами размещения в регионе.</div>
+      <div class="solution-tag">Наше решение</div>
+      <div class="solution-text">Разработаем уникальный <strong>нейминг</strong> и <strong>брендбук</strong> — сильный визуальный образ и коммуникационную стратегию, которая выделит вас на рынке.</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-num">02</div>
+      <div class="problem-title">Нет устойчивого потока заявок и броней</div>
+      <div class="problem-desc">Гости приходят по сарафанному радио или случайно, а не через выстроенные каналы привлечения. Бизнес зависит от сезонности.</div>
+      <div class="solution-tag">Наше решение</div>
+      <div class="solution-text">Запустим <strong>таргетированную рекламу</strong> в нужных каналах, настроим <strong>лендинг</strong> с приёмом заявок и обеспечим стабильный поток бронирований.</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-num">03</div>
+      <div class="problem-title">Слабое присутствие в социальных сетях</div>
+      <div class="problem-desc">Профили выглядят непрофессионально, контент нерегулярный, нет единого стиля — потенциальные гости уходят к конкурентам.</div>
+      <div class="solution-tag">Наше решение</div>
+      <div class="solution-text">Разработаем <strong>визуальную концепцию Instagram</strong>, создадим контент-план и обеспечим регулярный профессиональный SMM с фото- и видеосъёмкой.</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-num">04</div>
+      <div class="problem-title">Отсутствие единого фирменного стиля</div>
+      <div class="problem-desc">Коммуникации непоследовательны: разные шрифты, цвета, тон голоса. Бренд не запоминается и не вызывает доверия.</div>
+      <div class="solution-tag">Наше решение</div>
+      <div class="solution-text">Создадим полноценный <strong>брендбук</strong> — единое руководство по фирменному стилю, которое обеспечит профессиональное восприятие бренда на всех носителях.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SERVICES ─── -->
+<section class="services reveal" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-tag">Комплексное предложение</div>
+      <div class="section-title">Решения для <em>Гостиницы на Каспии</em></div>
+    </div>
+    <div class="services-note">Начальный этап работы включает создание фундамента бренда и первые шаги в продвижении. Все услуги выполняются командой OUTCOME без привлечения сторонних подрядчиков.</div>
+  </div>
+
+  <div class="services-list">
+    <div class="service-item">
+      <div class="service-content">
+        <div class="service-tag">Брендинг</div>
+        <div class="service-name">Брендбук</div>
+        <div class="service-desc">Нейминг, логотип, цветовая палитра, шрифты, правила использования на всех носителях.</div>
+      </div>
+      <div>
+        <div class="service-price">150 000 ₽</div>
+        <div class="service-price-sub">фиксированная стоимость</div>
+      </div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-content">
+        <div class="service-tag">Веб-разработка</div>
+        <div class="service-name">Сайт-лендинг</div>
+        <div class="service-desc">Продающий лендинг с удобным приёмом заявок и бронирования. Мобильная оптимизация.</div>
+      </div>
+      <div>
+        <div class="service-price">100 000 ₽</div>
+        <div class="service-price-sub">фиксированная стоимость</div>
+      </div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-content">
+        <div class="service-tag">Контент / SMM</div>
+        <div class="service-name">Ведение Instagram</div>
+        <div class="service-desc">Визуальная концепция, съёмка объекта, сторис, рилс, тексты — полный цикл ежемесячно.</div>
+      </div>
+      <div>
+        <div class="service-price">до 90 000 ₽</div>
+        <div class="service-price-sub">в месяц</div>
+      </div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-content">
+        <div class="service-tag">Маркетинг</div>
+        <div class="service-name">Маркетинговое сопровождение</div>
+        <div class="service-desc">Полное ведение маркетинга объекта: стратегия, аналитика, управление каналами, контроль KPI.</div>
+      </div>
+      <div>
+        <div class="service-price">50 000 ₽</div>
+        <div class="service-price-sub">+ 2 000 ₽ за м²</div>
+      </div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-content">
+        <div class="service-tag">Реклама</div>
+        <div class="service-name">Рекламные каналы</div>
+        <div class="service-desc">Таргет, реклама в пабликах, блогеры — подбираем и запускаем наиболее эффективные каналы под ваш проект.</div>
+      </div>
+      <div>
+        <div class="service-price">По запросу</div>
+        <div class="service-price-sub">зависит от бюджета</div>
+      </div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-content">
+        <div class="service-tag">Наружная реклама</div>
+        <div class="service-name">Баннеры и экраны</div>
+        <div class="service-desc">Размещение на ключевых трассах и точках. Дизайн и видеоролики для digital-экранов — включены.</div>
+      </div>
+      <div>
+        <div class="service-price">По запросу</div>
+        <div class="service-price-sub">подключаем при необходимости</div>
+      </div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-content">
+        <div class="service-tag">Материалы</div>
+        <div class="service-name">Каталоги и презентации</div>
+        <div class="service-desc">Печатные и цифровые материалы для встреч с партнёрами и корпоративными клиентами.</div>
+      </div>
+      <div>
+        <div class="service-price">По запросу</div>
+        <div class="service-price-sub">зависит от объёма</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Budget summary -->
+  <div class="budget-summary reveal">
+    <div class="budget-title">Стартовый пакет</div>
+    <div class="budget-rows">
+      <div class="budget-row"><strong>Брендбук</strong><span class="price">150 000 ₽</span></div>
+      <div class="budget-row"><strong>Сайт-лендинг</strong><span class="price">100 000 ₽</span></div>
+      <div class="budget-row"><strong>SMM — ведение Instagram</strong><span class="price">до 90 000 ₽/мес</span></div>
+      <div class="budget-row"><strong>Маркетинговое сопровождение</strong><span class="price">50 000 ₽ + 2 000 ₽/м²</span></div>
+    </div>
+    <div class="budget-total">
+      <span class="label">Старт</span>
+      <span class="amount">от 390 000 ₽</span>
+    </div>
+    <p style="margin-top:16px;font-size:13px;color:var(--text-faint);">Реклама, наружные носители и дополнительные каналы — подключаем по запросу после согласования стратегии.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── STRATEGY ─── -->
+<section class="strategy reveal" id="strategy">
+  <div class="section-tag">Как мы работаем</div>
+  <div class="section-title">Стратегия, которая <em>адаптируется</em></div>
+
+  <div class="strategy-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-title">Бриф и анализ</div>
+      <div class="step-desc">Изучаем объект, конкурентов и целевую аудиторию. Определяем приоритетные каналы.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-title">Тест каналов</div>
+      <div class="step-desc">Запускаем тестовые кампании, фиксируем результаты и оставляем только то, что работает.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-title">План на 3 месяца</div>
+      <div class="step-desc">Утверждаем стратегию с чёткими KPI. Ежемесячные отчёты — без «мы работаем».</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── CASES ─── -->
+<section class="cases reveal" id="cases">
+  <div class="section-tag">Кейсы в строительстве и недвижимости</div>
+  <div class="section-title">Уже работали с <em>застройщиками</em></div>
+
+  <div class="cases-grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:48px;">
+    <div class="case-card" style="border-radius:18px 0 0 0;">
+      <div class="case-badge">Строительство · 2.4 года</div>
+      <div class="case-name">ЭльСАМ</div>
+      <div class="case-desc">Полная упаковка ЖК «Империал»: нейминг, сайт, баннеры, рекламные кампании и SMM.</div>
+      <div class="case-results">
+        <div class="case-result">Сотни проданных квартир</div>
+        <div class="case-result">Полная упаковка бренда</div>
+        <div class="case-result">Стабильная генерация заявок</div>
+      </div>
+    </div>
+    <div class="case-card" style="border-radius:0;">
+      <div class="case-badge">Строительство</div>
+      <div class="case-name">СК Стандарт</div>
+      <div class="case-desc">Презентация, сайт, каталоги, баннеры. Таргетированная и контекстная реклама по нескольким объектам.</div>
+      <div class="case-results">
+        <div class="case-result">Стабильная генерация заявок</div>
+        <div class="case-result">Сайт, каталоги, баннеры</div>
+        <div class="case-result">Таргет + контекст</div>
+      </div>
+    </div>
+    <div class="case-card" style="border-radius:0 18px 0 0;">
+      <div class="case-badge">Строительство</div>
+      <div class="case-name">СК Актив</div>
+      <div class="case-desc">Разработка фирменного стиля, упаковка объектов, запуск рекламных кампаний и ведение социальных сетей.</div>
+      <div class="case-results">
+        <div class="case-result">Фирменный стиль и упаковка</div>
+        <div class="case-result">Рост входящих заявок</div>
+        <div class="case-result">SMM и таргет</div>
+      </div>
+    </div>
+    <div class="case-card" style="border-radius:0 0 0 18px;">
+      <div class="case-badge">Застройщик</div>
+      <div class="case-name">Премьер Про</div>
+      <div class="case-desc">Разработка сайта и рекламных баннеров для продвижения объектов.</div>
+      <div class="case-results">
+        <div class="case-result">Продающий сайт под объект</div>
+        <div class="case-result">Дизайн рекламных баннеров</div>
+      </div>
+    </div>
+    <div class="case-card" style="border-radius:0 0 18px 0;grid-column:span 2;">
+      <div class="case-badge">Недвижимость · ОАЭ</div>
+      <div class="case-name">Etalon UAE</div>
+      <div class="case-desc">Брокерская компания по продаже недвижимости в ОАЭ. Брендбук, контент-стратегия, продвижение на международном рынке.</div>
+      <div class="case-results">
+        <div class="case-result">Выход на международный рынок</div>
+        <div class="case-result">Брендбук и фирменный стиль</div>
+        <div class="case-result">Контент-стратегия для ОАЭ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── WHY ─── -->
+<section class="why reveal" id="why">
+  <div class="section-tag">Почему OUTCOME</div>
+  <div class="section-title">Берём <em>ответственность</em> за результат</div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🎯</div>
+      <div class="why-title">Комплексный подход без подрядчиков</div>
+      <div class="why-desc">Все специалисты в штате. Стратег, дизайнер, разработчик, таргетолог, оператор — работают как единая команда на вашем проекте.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⏱</div>
+      <div class="why-title">Фиксированные сроки</div>
+      <div class="why-desc">Прописываем дедлайны в договоре и соблюдаем их. Нарушили — делаем правки за наш счёт. Без «мы работаем» и пропаданий.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">✏️</div>
+      <div class="why-title">Правки без доплаты</div>
+      <div class="why-desc">Итерации правок включены в каждый проект. Работаем до вашего полного одобрения результата.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📊</div>
+      <div class="why-title">Прозрачность отчётности</div>
+      <div class="why-desc">Ежемесячные отчёты с охватами, заявками и продажами. Вы всегда знаете, на каком этапе проект и какой результат достигнут.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📋</div>
+      <div class="why-title">Официальный договор</div>
+      <div class="why-desc">Работаем официально. Все условия фиксируются в договоре — ваши деньги и интересы защищены юридически.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔒</div>
+      <div class="why-title">Конфиденциальность и замена</div>
+      <div class="why-desc">Не публикуем материалы и статистику без вашего согласия. Если что-то идёт не так по вине исполнителя — заменим специалиста без потери сроков.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── CTA ─── -->
+<section class="cta-section reveal" id="cta">
+  <div class="section-tag">Следующий шаг</div>
+  <div class="section-title">Обсудим стратегию для <em>вашего объекта</em></div>
+  <p class="section-desc">Свяжитесь с нами — расскажем о возможностях, составим индивидуальный медиаплан и ответим на все вопросы. Это ни к чему не обязывает.</p>
+  <div class="cta-buttons">
+    <a href="https://wa.me/79332092010?text=Здравствуйте!%20Изучил%20коммерческое%20предложение%20по%20гостинице%20на%20Каспии.%20Хочу%20обсудить%20детали." class="btn-wa">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Написать в WhatsApp
+    </a>
+    <a href="tel:+79332092010" class="btn-primary" style="background: transparent; border: 1px solid rgba(255,255,255,0.15);">
+      +7 933 209 20 10
+    </a>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <svg width="100" height="14" viewBox="0 0 144 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M26.2702 12.2853C26.2702 10.6479 25.3813 9.61872 23.0422 9.61872H14.2003C14.2003 6.77663 16.5043 4.47266 19.3464 4.47266H22.7147C27.9543 4.47266 30.9484 7.23282 30.9484 12.2853C30.9484 17.3378 27.9543 20.098 22.7147 20.098H14.2003C14.2003 17.2559 16.5043 14.9519 19.3464 14.9519H23.0422C25.3813 14.9519 26.2702 13.9227 26.2702 12.2853Z" fill="url(#nf1)"/>
+    <path d="M4.67824 12.2853C4.67824 10.6479 5.56711 9.61872 7.90622 9.61872H11.602C14.4441 9.61872 16.7481 7.31475 16.7481 4.47266H8.2337C2.99408 4.47266 0 7.23282 0 12.2853C0 17.3378 2.99408 20.098 8.2337 20.098H11.602C14.4441 20.098 16.7481 17.794 16.7481 14.9519H7.90622C5.56711 14.9519 4.67824 13.9227 4.67824 12.2853Z" fill="#F65624"/>
+    <path d="M44.9478 5.32812C47.0169 5.32823 48.8296 6.02215 50.1255 7.2373C51.4218 8.453 52.1977 10.1873 52.1978 12.2588C52.1978 16.3506 49.0888 19.1531 44.9478 19.1533C40.8058 19.1533 37.6782 16.1999 37.6782 12.2588C37.6784 8.26166 40.787 5.32812 44.9478 5.32812ZM88.2476 5.32812C91.6502 5.32812 94.3615 7.21949 95.1958 10.1963L95.2163 10.2686H92.3257L92.3101 10.2373C91.6075 8.81369 90.1453 7.95898 88.2476 7.95898C86.9176 7.95905 85.7867 8.39562 84.9888 9.14941C84.1911 9.90318 83.7222 10.9775 83.7222 12.2588C83.7222 14.7595 85.6087 16.5213 88.2476 16.5215C90.1257 16.5215 91.5884 15.649 92.3101 14.2432L92.3267 14.2119H95.2153L95.1958 14.2842C94.3802 17.2614 91.6499 19.1533 88.2476 19.1533C84.1058 19.1532 80.978 16.1998 80.978 12.2588C80.9782 8.26175 84.0869 5.32827 88.2476 5.32812ZM103.458 5.32812C105.527 5.32812 107.34 6.02201 108.636 7.2373C109.932 8.453 110.708 10.1873 110.708 12.2588C110.708 16.3508 107.599 19.1533 103.458 19.1533C99.3158 19.1532 96.188 16.1998 96.188 12.2588C96.1881 8.26177 99.2969 5.32829 103.458 5.32812ZM56.8374 5.60938V12.6533C56.8374 14.8624 58.301 16.4658 60.2739 16.4658C61.2819 16.4658 62.1394 16.0774 62.7456 15.4092C63.3522 14.7403 63.7104 13.787 63.7104 12.6533V5.60938H66.4536V12.6533C66.4536 16.3064 63.9524 19.0966 60.2739 19.0967C56.671 19.0967 54.0933 16.307 54.0933 12.6533V5.60938H56.8374ZM80.0962 5.60938V8.14648H75.4751V18.8711H72.7319V8.14648H68.0737V5.60938H80.0962ZM116.042 5.60938L116.057 5.64453L120.249 15.5303L124.422 5.64453L124.438 5.60938H127.875V18.8711H125.132V10.6572L121.617 18.8369L121.602 18.8711H118.878L118.864 18.8369L115.348 10.6211V18.8711H112.604V5.60938H116.042ZM141.334 5.60938V8.14648H133.108V10.9619H141.034V13.499H133.108V16.3154H141.334V18.8711H130.364V5.60938H141.334ZM44.9478 7.95898C43.6176 7.95898 42.486 8.3955 41.688 9.14941C40.8903 9.90318 40.4215 10.9775 40.4214 12.2588C40.4214 14.7596 42.3088 16.5215 44.9478 16.5215C46.2966 16.5214 47.4229 16.0796 48.2114 15.3281C48.9996 14.5767 49.4546 13.5121 49.4546 12.2588C49.4545 10.977 48.9996 9.90293 48.2114 9.14941C47.4231 8.39573 46.2968 7.95909 44.9478 7.95898ZM103.458 7.95898C102.128 7.95906 100.997 8.39562 100.199 9.14941C99.401 9.90318 98.9322 10.9775 98.9321 12.2588C98.9321 14.7594 100.819 16.5213 103.458 16.5215C104.807 16.5215 105.934 16.0797 106.722 15.3281C107.51 14.5767 107.965 13.512 107.965 12.2588C107.965 10.977 107.51 9.90293 106.722 9.14941C105.934 8.39564 104.807 7.95898 103.458 7.95898Z" fill="rgba(255,255,255,0.35)" stroke="rgba(255,255,255,0.35)" stroke-width="0.11"/>
+    <defs>
+      <linearGradient id="nf1" x1="30.9484" y1="12.2853" x2="14.9814" y2="12.2853" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#F65624"/>
+        <stop offset="1" stop-color="#F65624" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="footer-contacts">
+    <a href="tel:+79332092010">+7 933 209 20 10</a>
+    <a href="https://instagram.com/outcome.cc">@outcome.cc</a>
+    <a href="https://wa.me/79332092010">WhatsApp</a>
+  </div>
+
+  <div class="footer-copy">© 2024 OUTCOME. Агентство полного цикла маркетинга и контента</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
